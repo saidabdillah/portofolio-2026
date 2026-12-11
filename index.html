@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Said Abdillah — Pengembang Web Full-Stack</title>
+  <meta name="description" content="Portofolio Muhammad Said Abdillah, pengembang web full-stack asal Balangan. Merancang dan membangun aplikasi web dari alur pengguna dan struktur data sampai berjalan di server.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://saidabdillah.github.io/portofolio-2026/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Said Abdillah">
+  <meta property="og:url" content="https://saidabdillah.github.io/portofolio-2026/">
+  <meta property="og:title" content="Muhammad Said Abdillah — Pengembang Web Full-Stack">
+  <meta property="og:description" content="Merancang dan membangun aplikasi web dari alur pengguna dan struktur data sampai berjalan di server.">
+  <meta property="og:image" content="https://saidabdillah.github.io/portofolio-2026/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('is-loading');
+      setTimeout(() => document.documentElement.classList.remove('is-loading'), 2500);
+    }
+  </script>
+</head>
+<body id="top">
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-mark">MSA<i>.</i></p>
+      <div class="loader-foot">
+        <span>Memuat portofolio</span>
+        <span class="loader-count">0%</span>
+      </div>
+      <div class="loader-bar"><i></i></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 0c0 7 4 11 12 12-8 1-12 5-12 12 0-7-4-11-12-12C8 11 12 7 12 0z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <p class="role">Pengembang web full-stack</p>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#profil-title">Profil</a>
+        <a href="#proyek-title">Proyek</a>
+        <a href="#kontak-title">Kontak</a>
+      </nav>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span><span class="status-full">Terbuka untuk freelance &amp; proyek</span><span class="status-short">Tersedia</span></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero-particles" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy-col">
+          <p class="hello">Halo, saya</p>
+          <h1 class="hero-name" id="hero-name"><span>Muhammad</span><span>Said</span><span>Abdillah<i aria-hidden="true">.</i></span></h1>
+          <p class="hero-role"><span>Pengembang web full-stack</span></p>
+          <p class="hero-desc">Saya merancang dan membangun aplikasi web yang menyelesaikan masalah nyata — dari alur pengguna dan struktur data sampai rilis serta perawatannya.</p>
+          <a class="worldwide" href="#kontak-title">
+            <svg class="icon sparkle" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span>Menerima proyek baru</span>
+            <em>Remote &amp; di lokasi</em>
+          </a>
+        </div>
+
+        <div class="hero-figure">
+          <div class="hero-word" aria-hidden="true">PORTOFOLIO</div>
+          <img src="assets/portrait.webp" width="1024" height="1280" alt="Foto Muhammad Said Abdillah dalam setelan jas hitam" fetchpriority="high">
+        </div>
+
+        <div class="hero-side">
+          <div class="tagline-card">
+            <svg class="icon sparkle" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <p>Merapikan yang rumit menjadi antarmuka yang tenang dan sistem yang bisa diandalkan.</p>
+            <span class="tagline-meta">Rancang<span>→</span>Bangun<span>→</span>Rilis</span>
+          </div>
+
+          <div class="focus">
+            <p class="focus-label">Fokus saat ini</p>
+            <ul class="focus-list">
+              <li>
+                <span class="focus-num">01</span>
+                <div><strong>Proyek live</strong><small>SIRUSA · Beasiswa Balangan</small></div>
+              </li>
+              <li>
+                <span class="focus-num">02</span>
+                <div><strong>Full-stack web</strong><small>Laravel · Vue · Tailwind</small></div>
+              </li>
+              <li>
+                <span class="focus-num">03</span>
+                <div><strong>Sistem informasi</strong><small>Alur pendaftaran &amp; verifikasi</small></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#proyek-title">Gulir untuk menjelajah <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="hero-loc">Balangan, Indonesia <span>·</span> WITA (GMT+8)</p>
+        <ul class="hero-socials" aria-label="Tautan kontak">
+          <li><a href="mailto:msaidabdillah18@gmail.com">Email <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></li>
+          <li><a href="https://github.com/saidabdillah" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></li>
+          <li><a href="https://wa.me/6285752646237" target="_blank" rel="noopener">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="profil" aria-labelledby="profil-title">
+      <div class="section-head reveal">
+        <div class="head-left">
+          <span class="section-index">01</span>
+          <h2 id="profil-title">Profil &amp; keahlian</h2>
+        </div>
+        <p class="head-note">Dari kebutuhan ke rilis.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-col reveal">
+          <h3 class="col-title">Keahlian teknis</h3>
+          <p class="col-intro">Alat yang saya pakai untuk membangun, menghubungkan, dan merawat aplikasi web.</p>
+
+          <div class="stack-group">
+            <h4>Frontend &amp; desain</h4>
+            <ul class="tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Vue</li><li>React</li><li>Figma</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Backend &amp; AI/ML</h4>
+            <ul class="tags">
+              <li>PHP</li><li>Laravel</li><li>Node.js</li><li>Python</li><li>Machine learning</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Database &amp; BaaS</h4>
+            <ul class="tags">
+              <li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Supabase</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4>Alat &amp; DevOps</h4>
+            <ul class="tags">
+              <li>Git</li><li>Docker</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-col reveal" data-delay="1">
+          <h3 class="col-title">Cara saya bekerja</h3>
+          <ol class="steps">
+            <li>
+              <span class="step-mark">01</span>
+              <div>
+                <h4>Temukan kebutuhan</h4>
+                <p>Wawancara singkat, batasan nyata, dan satu hasil yang harus dicapai.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-mark">02</span>
+              <div>
+                <h4>Wireframe UI/UX</h4>
+                <p>Alur dan sistem desain berbasis token di Figma, diprototipekan sebelum menulis kode.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-mark">03</span>
+              <div>
+                <h4>Arsitektur &amp; basis data</h4>
+                <p>ERD, akses berbasis peran, kontrak API, dan rencana pengujian.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-mark">04</span>
+              <div>
+                <h4>Bangun full-stack</h4>
+                <p>Frontend bertipe, endpoint teruji, CI, dan model yang bisa direproduksi.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-mark">05</span>
+              <div>
+                <h4>Uji &amp; rilis</h4>
+                <p>Uji alur utama, audit Lighthouse, lalu deploy dengan pemantauan.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="info-col info-col-quote reveal" data-delay="2">
+          <figure class="quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              Perangkat lunak yang tenang adalah yang bisa ditinggalkan: jelas alurnya, rapi datanya, dan tidak menakutkan untuk diubah.
+            </blockquote>
+            <figcaption>
+              <span class="signature" aria-hidden="true">Said</span>
+              <span class="quote-name">Muhammad Said Abdillah · Filosofi kerja</span>
+            </figcaption>
+            <a class="quote-link" href="#kontak-title">Ada yang ingin dibangun? <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyek" aria-labelledby="proyek-title">
+      <div class="section-head reveal">
+        <div class="head-left">
+          <span class="section-index">02</span>
+          <h2 id="proyek-title">Proyek pilihan</h2>
+        </div>
+        <div class="head-right">
+          <span class="head-count">[ 01 / 01 ]</span>
+          <span class="live-tag"><span class="status-dot" aria-hidden="true"></span>Aktif</span>
+        </div>
+      </div>
+
+      <div class="featured">
+        <div class="featured-visual reveal">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>sirusa.badakbalangan.id</em>
+            </div>
+            <div class="thumb">
+              <img src="assets/project-sirusa.webp" width="1280" height="800" loading="lazy" alt="Halaman utama SIRUSA menampilkan judul Beasiswa untuk Putra-Putri Kabupaten Balangan, statistik program, dan tombol pendaftaran.">
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-info reveal" data-delay="1">
+          <p class="eyebrow">Pemerintah Kabupaten Balangan <span>·</span> Situs aktif</p>
+          <h3 class="featured-title">SIRUSA</h3>
+          <p class="featured-copy">Sistem Informasi Program Beasiswa Kabupaten Balangan. Pendaftaran akun dengan NIK, unggah berkas, verifikasi paralel Catpil dan kampus, pengumuman, serta panel admin — dalam satu portal.</p>
+
+          <ul class="project-stack" aria-label="Teknologi yang digunakan">
+            <li>Laravel</li><li>Inertia</li><li>Vue</li><li>Tailwind</li><li>Vite</li>
+          </ul>
+
+          <dl class="featured-facts">
+            <div><dt>Status</dt><dd>Aktif</dd></div>
+            <div><dt>Akses</dt><dd>Publik + admin</dd></div>
+            <div><dt>Kampus mitra</dt><dd>57</dd></div>
+          </dl>
+
+          <div class="featured-actions">
+            <button class="btn-red" type="button" data-project="sirusa">
+              Lihat studi kasus
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <a class="btn-ghost" href="https://sirusa.badakbalangan.id" target="_blank" rel="noopener">
+              Kunjungi situs
+              <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontak">
+    <div class="footer-inner">
+      <div class="cta reveal">
+        <span class="section-index">03</span>
+        <h2 class="cta-title" id="kontak-title">Bangun<br>Yang<br>Berarti<svg class="icon sparkle" aria-hidden="true"><use href="#i-sparkle"/></svg></h2>
+        <p>Ceritakan yang ingin kamu selesaikan. Saya bantu memetakan kebutuhan, memilih teknologi yang paling masuk akal, dan mengawalnya sampai live.</p>
+        <a class="cta-btn" href="mailto:msaidabdillah18@gmail.com?subject=Proyek%20baru">
+          Mulai proyek
+          <span class="cta-btn-icon" aria-hidden="true"><svg class="icon"><use href="#i-up-right"/></svg></span>
+        </a>
+        <p class="cta-status"><span class="status-dot" aria-hidden="true"></span>Menerima proyek &amp; kolaborasi</p>
+      </div>
+
+      <div class="contact-col reveal" data-delay="1">
+        <h3 class="col-title">Kontak langsung</h3>
+        <ul class="contacts">
+          <li>
+            <a href="mailto:msaidabdillah18@gmail.com">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span class="contact-text"><small>Email</small>msaidabdillah18@gmail.com</span>
+              <svg class="icon contact-go" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/saidabdillah" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+              <span class="contact-text"><small>GitHub</small>github.com/saidabdillah</span>
+              <svg class="icon contact-go" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/6285752646237" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <span class="contact-text"><small>WhatsApp</small>+62 857 5264 6237</span>
+              <svg class="icon contact-go" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://maps.google.com/?q=Balangan,Kalimantan+Selatan" target="_blank" rel="noopener">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <span class="contact-text"><small>Lokasi</small>Balangan, Indonesia <span class="contact-dim">— remote friendly</span></span>
+              <svg class="icon contact-go" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mockup" aria-hidden="true">
+        <div class="mockup-glow"></div>
+        <div class="laptop">
+          <div class="laptop-screen">
+            <div class="laptop-bar"><span></span><span></span><span></span><em>sirusa.badakbalangan.id</em></div>
+            <img src="assets/project-sirusa.webp" width="1280" height="800" loading="lazy" alt="">
+          </div>
+          <div class="laptop-base"><span></span></div>
+        </div>
+        <p class="mockup-caption">Proyek terbaru · SIRUSA</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Muhammad Said Abdillah</p>
+      <a class="back-top" href="#top">Kembali ke atas <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="sheet project-dialog" id="projectDialog" aria-labelledby="pdTitle">
+    <div class="sheet-bar">
+      <button class="sheet-close" type="button" data-close aria-label="Tutup studi kasus">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="sheet-shell">
+      <div class="pd-top">
+        <div class="pd-preview"><img id="pdImage" src="assets/project-sirusa.webp" width="1280" height="800" alt=""></div>
+        <div class="pd-intro">
+          <p class="pd-eyebrow"><span id="pdIndex">01</span> <span id="pdCategory">Sistem informasi beasiswa</span></p>
+          <h2 id="pdTitle">SIRUSA</h2>
+          <p id="pdSummary"></p>
+          <ul class="project-stack pd-stack" id="pdStack"></ul>
+          <div class="pd-actions">
+            <a class="pd-link" id="pdLive" href="https://sirusa.badakbalangan.id" target="_blank" rel="noopener">Lihat situs <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="pd-body">
+        <div>
+          <h3>Tantangan</h3>
+          <p id="pdChallenge"></p>
+        </div>
+        <div>
+          <h3>Yang saya bangun</h3>
+          <p id="pdSolution"></p>
+        </div>
+      </div>
+      <dl class="pd-facts" id="pdFacts"></dl>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Studi kasus membutuhkan JavaScript. Semua tautan kontak tetap berfungsi tanpa JavaScript.</p>
+  </noscript>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
