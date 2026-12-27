@@ -102,7 +102,7 @@
   --word: #D92626;
   --glow-loader: rgba(217, 38, 38, .1);
   --glow-hero: rgba(217, 38, 38, .09);
-  --glow: rgba(217, 38, 38, .07);
+  --glow: rgba(217, 38, 38, .16);
   --portrait-filter: saturate(.92);
 
   --backdrop: rgba(40, 30, 32, .5);
@@ -449,12 +449,6 @@ body::after {
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
   filter: var(--portrait-filter);
-}
-/* Jas gelap yang memudar ke latar terang tampak seperti asap, jadi di tema terang
-   potret dibiarkan solid dan berdiri di atas garis bawah hero. */
-:root[data-theme="light"] .hero-figure img {
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
 .hero-copy-col {
@@ -1630,8 +1624,6 @@ html.is-ready .hero-particles { animation: galaxy-in .8s ease .75s both; }
     padding: 22px 0 0;
     gap: 0;
   }
-  /* Garis tempat potret solid berdiri. */
-  :root[data-theme="light"] .hero-side { border-top: 1px solid var(--line-strong); }
   .tagline-card { display: none; }
   .focus { max-width: none; }
   .focus-label { padding-top: 14px; margin-bottom: 0; text-align: left; }
