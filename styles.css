@@ -592,14 +592,6 @@ body::after {
 .tagline-meta span { color: var(--red-text); }
 
 .focus { width: 100%; max-width: 244px; }
-.focus-label {
-  margin: 0 0 8px;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
 .focus-list {
   list-style: none;
   margin: 0;
@@ -1633,7 +1625,6 @@ html.is-ready .hero-particles { animation: galaxy-in .8s ease .75s both; }
   }
   .tagline-card { display: none; }
   .focus { max-width: none; }
-  .focus-label { padding-top: 14px; margin-bottom: 0; text-align: left; }
   .focus-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

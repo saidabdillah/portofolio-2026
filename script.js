@@ -10,7 +10,7 @@ const projects = {
     challenge: 'Alur beasiswa melibatkan mahasiswa, Catpil, kampus mitra, dan Kesra dengan status yang harus terlihat jelas oleh pendaftar. Sistem perlu menangani data pribadi, unggahan dokumen, dan verifikasi yang berjalan paralel tanpa membuat mahasiswa kehilangan jejak.',
     solution: 'Dibangun dengan Laravel, Inertia, Vue, dan Tailwind CSS: autentikasi berbasis NIK, formulir bertahap, unggah lampiran, dasbor verifikasi, halaman beasiswa dan pengumuman publik, serta panel admin. Pendaftaran dibatasi satu beasiswa per mahasiswa agar keputusan seleksi tetap terkontrol.',
     stack: ['Laravel', 'Inertia', 'Vue', 'Tailwind', 'Vite'],
-    facts: [['Status', 'Aktif'], ['Akses', 'Publik + admin'], ['Kampus mitra', '57']],
+    facts: [['Status', 'Aktif'], ['Akses', 'Publik + admin'], ['Kampus mitra', '33']],
     live: 'https://sirusa.badakbalangan.id'
   }
 };
