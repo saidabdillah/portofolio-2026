@@ -342,17 +342,20 @@ body::after {
   height: 32px;
   flex: none;
   padding: 0;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition: background .15s ease, border-color .15s ease;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .js .theme-toggle { display: grid; }
 /* Perluas area sentuh tanpa membesarkan tombol. */
 .theme-toggle::after { content: ""; position: absolute; inset: -7px; }
 .theme-toggle .icon { width: 15px; height: 15px; }
-.theme-toggle:hover { border-color: var(--red); background: var(--red-wash); }
+.theme-toggle:hover { background: var(--red-wash); color: var(--red-text); }
+/* Garis tepi hanya di tema terang. */
+:root[data-theme="light"] .theme-toggle { border-color: var(--line-strong); }
+:root[data-theme="light"] .theme-toggle:hover { border-color: var(--red); }
 .theme-toggle .icon-moon,
 :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: inline-block; }
