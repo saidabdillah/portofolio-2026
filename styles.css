@@ -450,20 +450,13 @@ body::after {
   mask-composite: intersect;
   filter: var(--portrait-filter);
 }
-/* Di latar terang jas gelap tidak bisa menyatu seperti di tema gelap. Pudar oval yang
-   landai meleburkan bahu dan badan tanpa tepi kotak; wajah dan kerah tetap utuh. */
+/* Di latar terang jas hitam tidak bisa menyamar hanya dengan pudar di tepi, jadi jasnya
+   sendiri yang ditipiskan lewat mask di assets/portrait-mask.css. */
 :root[data-theme="light"] .hero-figure img {
-  --melt: radial-gradient(ellipse 60% 60% at 50% 40%, #000 46%,
-    rgba(0, 0, 0, 0.984) 53%,
-    rgba(0, 0, 0, 0.896) 60%,
-    rgba(0, 0, 0, 0.725) 66%,
-    rgba(0, 0, 0, 0.500) 73%,
-    rgba(0, 0, 0, 0.275) 80%,
-    rgba(0, 0, 0, 0.104) 86%,
-    rgba(0, 0, 0, 0.016) 93%,
-    transparent 100%);
-  -webkit-mask-image: var(--melt);
-  mask-image: var(--melt);
+  -webkit-mask-image: var(--portrait-mask, none);
+  mask-image: var(--portrait-mask, none);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .hero-copy-col {
