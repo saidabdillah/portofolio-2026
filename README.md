@@ -19,7 +19,7 @@ Lalu buka `http://localhost:8000`.
 - **Nama, peran, kontak, teks:** `index.html`.
 - **Studi kasus proyek:** objek `projects` di bagian atas `script.js`.
 - **Warna, tipografi, jarak:** token di bagian `:root` pada `styles.css`. Warna tema terang ada di `:root[data-theme="light"]` tepat di bawahnya.
-- **Foto:** `assets/portrait.webp` (latar biru sudah dihapus, warna asli). Nada potret tiap tema diatur token `--portrait-filter` di `styles.css`. Di tema terang jas ditipiskan oleh `assets/portrait-mask.css`, yang dibuat khusus untuk foto ini; hapus berkas itu beserta `<link>`-nya bila foto diganti.
+- **Foto:** `assets/portrait.webp` (latar biru sudah dihapus, warna asli). Nada potret tiap tema diatur token `--portrait-filter` di `styles.css`.
 - **Pratinjau proyek:** `assets/project-sirusa.webp`, tangkapan layar halaman utama SIRUSA.
 - **Gambar preview tautan (Open Graph):** `assets/og.jpg`. Ganti dengan gambar 1200 × 630, lalu perbarui URL absolut di `og:image` bila alamat situs berubah.
 
