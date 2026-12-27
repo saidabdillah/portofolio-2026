@@ -18,13 +18,14 @@ Lalu buka `http://localhost:8000`.
 
 - **Nama, peran, kontak, teks:** `index.html`.
 - **Studi kasus proyek:** objek `projects` di bagian atas `script.js`.
-- **Warna, tipografi, jarak:** token di bagian `:root` pada `styles.css`.
+- **Warna, tipografi, jarak:** token di bagian `:root` pada `styles.css`. Warna tema terang ada di `:root[data-theme="light"]` tepat di bawahnya.
 - **Foto:** `assets/portrait.webp` (potret sudah dipotong dari latar biru dan diberi warna merah gelap).
 - **Pratinjau proyek:** `assets/project-sirusa.webp`, tangkapan layar halaman utama SIRUSA.
 - **Gambar preview tautan (Open Graph):** `assets/og.jpg`. Ganti dengan gambar 1200 × 630, lalu perbarui URL absolut di `og:image` bila alamat situs berubah.
 
 ## Catatan
 
+- Tema gelap dan terang: kunjungan pertama mengikuti preferensi sistem, lalu tombol di topbar menyimpan pilihan di `localStorage` (`portofolio-theme`). Tanpa JavaScript situs tampil gelap. Bila `--bg` diubah, samakan warna `theme-color` di `index.html` dan `script.js`.
 - Satu-satunya proyek yang ditampilkan adalah SIRUSA (`https://sirusa.badakbalangan.id`). Tidak ada proyek, angka, atau pengalaman fiktif.
 - Bagian pendidikan sengaja tidak ditampilkan.
 - Studi kasus memakai elemen native `<dialog>`; tombol tutup, Escape, dan klik latar semuanya berfungsi.

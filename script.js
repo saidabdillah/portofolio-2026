@@ -18,6 +18,45 @@ const projects = {
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+// Tema gelap/terang. Tema awal dipasang skrip di <head>; di sini hanya pergantiannya.
+const themeKey = 'portofolio-theme';
+const currentTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+(function initTheme() {
+  const toggle = $('.theme-toggle');
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+
+  function updateLabel() {
+    const label = currentTheme() === 'light' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('meta[name="theme-color"]').content = theme === 'light' ? '#F7F6F6' : '#0A0A0A';
+    updateLabel();
+    document.dispatchEvent(new Event('themechange'));
+  }
+
+  function savedTheme() {
+    try { return localStorage.getItem(themeKey); } catch (error) { return null; }
+  }
+
+  toggle.addEventListener('click', () => {
+    const next = currentTheme() === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem(themeKey, next); } catch (error) { /* tetap berganti tanpa disimpan */ }
+    setTheme(next);
+  });
+
+  // Ikuti sistem selama pengunjung belum memilih sendiri.
+  systemLight.addEventListener('change', (event) => {
+    if (!savedTheme()) setTheme(event.matches ? 'light' : 'dark');
+  });
+
+  updateLabel();
+})();
+
 const projectDialog = $('#projectDialog');
 
 function lockScroll() {
@@ -194,10 +233,20 @@ $('#year').textContent = new Date().getFullYear();
   const count = small ? 1500 : 3000;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
-  const core = new THREE.Color(0xffe9e2);
-  const arm = new THREE.Color(0xe5484d);
-  const edge = new THREE.Color(0x3d0b0b);
-  const color = new THREE.Color();
+  const distances = new Float32Array(count);
+  const glints = new Uint8Array(count);
+
+  // Di latar terang partikel harus lebih gelap dari latar, jadi blending aditif diganti normal.
+  const palettes = {
+    dark: {
+      core: 0xffe9e2, arm: 0xe5484d, edge: 0x3d0b0b, glint: 0xfff4ef, bright: 0xffd9d2, star: 0xc9c2bf,
+      opacity: 0.85, blending: THREE.AdditiveBlending
+    },
+    light: {
+      core: 0xa81616, arm: 0xd92626, edge: 0xe9b4b4, glint: 0x5e0f0f, bright: 0xb81c1c, star: 0x9a8f91,
+      opacity: 0.7, blending: THREE.NormalBlending
+    }
+  };
 
   for (let i = 0; i < count; i++) {
     const r = Math.pow(Math.random(), 1.5) * radius;
@@ -207,12 +256,8 @@ $('#year').textContent = new Date().getFullYear();
     positions[i * 3 + 1] = Math.sin(angle) * r + (Math.random() - 0.5) * jitter;
     positions[i * 3 + 2] = (Math.random() - 0.5) * (0.9 - r * 0.045);
 
-    const t = Math.min(1, r / radius);
-    color.copy(core).lerp(arm, Math.min(1, t * 1.7)).lerp(edge, Math.max(0, t - 0.45) * 1.6);
-    if (Math.random() < 0.1) color.set(0xfff4ef);
-    colors[i * 3] = color.r;
-    colors[i * 3 + 1] = color.g;
-    colors[i * 3 + 2] = color.b;
+    distances[i] = Math.min(1, r / radius);
+    glints[i] = Math.random() < 0.1 ? 1 : 0;
   }
 
   const galaxyGeometry = new THREE.BufferGeometry();
@@ -224,9 +269,7 @@ $('#year').textContent = new Date().getFullYear();
     map: texture,
     vertexColors: true,
     transparent: true,
-    opacity: 0.85,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
+    depthWrite: false
   });
 
   const galaxy = new THREE.Points(galaxyGeometry, galaxyMaterial);
@@ -247,11 +290,9 @@ $('#year').textContent = new Date().getFullYear();
   const brightMaterial = new THREE.PointsMaterial({
     size: small ? 0.17 : 0.16,
     map: texture,
-    color: 0xffd9d2,
     transparent: true,
     opacity: 0.9,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
+    depthWrite: false
   });
 
   const spin = new THREE.Group();
@@ -273,14 +314,35 @@ $('#year').textContent = new Date().getFullYear();
   const starMaterial = new THREE.PointsMaterial({
     size: 0.055,
     map: texture,
-    color: 0xc9c2bf,
     transparent: true,
     opacity: 0.5,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
+    depthWrite: false
   });
   const stars = new THREE.Points(starGeometry, starMaterial);
   scene.add(stars);
+
+  function paintGalaxy() {
+    const palette = palettes[currentTheme()];
+    const core = new THREE.Color(palette.core);
+    const arm = new THREE.Color(palette.arm);
+    const edge = new THREE.Color(palette.edge);
+    const color = new THREE.Color();
+    for (let i = 0; i < count; i++) {
+      const t = distances[i];
+      if (glints[i]) color.set(palette.glint);
+      else color.copy(core).lerp(arm, Math.min(1, t * 1.7)).lerp(edge, Math.max(0, t - 0.45) * 1.6);
+      color.toArray(colors, i * 3);
+    }
+    galaxyGeometry.attributes.color.needsUpdate = true;
+    galaxyMaterial.opacity = palette.opacity;
+    brightMaterial.color.set(palette.bright);
+    starMaterial.color.set(palette.star);
+    [galaxyMaterial, brightMaterial, starMaterial].forEach((material) => {
+      material.blending = palette.blending;
+    });
+  }
+  paintGalaxy();
+  document.addEventListener('themechange', paintGalaxy);
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x000000, 0);

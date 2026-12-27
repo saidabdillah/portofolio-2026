@@ -21,6 +21,16 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add('js');
+    // Pasang tema sebelum halaman digambar: pilihan tersimpan, lalu preferensi sistem.
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('portofolio-theme'); } catch (error) { /* penyimpanan diblokir */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F7F6F6' : '#0A0A0A';
+    })();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('is-loading');
       setTimeout(() => document.documentElement.classList.remove('is-loading'), 2500);
@@ -54,6 +64,13 @@
     <symbol id="i-close" viewBox="0 0 24 24">
       <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/>
     </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
     <symbol id="i-mail" viewBox="0 0 24 24">
       <rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/>
       <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -78,7 +95,13 @@
         <a href="#proyek-title">Proyek</a>
         <a href="#kontak-title">Kontak</a>
       </nav>
-      <p class="status"><span class="status-dot" aria-hidden="true"></span><span class="status-full">Terbuka untuk freelance &amp; proyek</span><span class="status-short">Tersedia</span></p>
+      <div class="topbar-end">
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span class="status-full">Terbuka untuk freelance &amp; proyek</span><span class="status-short">Tersedia</span></p>
+        <button class="theme-toggle" type="button" aria-label="Ganti tema">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
