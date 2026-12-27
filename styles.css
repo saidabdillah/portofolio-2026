@@ -360,6 +360,7 @@ body::after {
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - 55px);
@@ -376,6 +377,12 @@ body::after {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  /* Hitam selalu lenyap saat dicampur, sehingga petak hitam dari WebGL tidak terlihat. */
+  mix-blend-mode: screen;
+}
+:root[data-theme="light"] .hero-particles {
+  filter: invert(1);
+  mix-blend-mode: multiply;
 }
 
 .hero-particles canvas { display: block; }

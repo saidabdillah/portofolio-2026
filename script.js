@@ -205,7 +205,8 @@ $('#year').textContent = new Date().getFullYear();
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    // Tanpa antialias: partikel sudah bertekstur halus, dan MSAA bisa memunculkan petak hitam di iPhone.
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
   } catch (error) {
     return;
   }
@@ -327,16 +328,18 @@ $('#year').textContent = new Date().getFullYear();
     const arm = new THREE.Color(palette.arm);
     const edge = new THREE.Color(palette.edge);
     const color = new THREE.Color();
+    // Di tema terang kanvas dibalik lewat CSS (lihat .hero-particles), jadi warnanya dibalik dulu di sini.
+    const tone = (value) => (currentTheme() === 'light' ? value.setRGB(1 - value.r, 1 - value.g, 1 - value.b) : value);
     for (let i = 0; i < count; i++) {
       const t = distances[i];
       if (glints[i]) color.set(palette.glint);
       else color.copy(core).lerp(arm, Math.min(1, t * 1.7)).lerp(edge, Math.max(0, t - 0.45) * 1.6);
-      color.toArray(colors, i * 3);
+      tone(color).toArray(colors, i * 3);
     }
     galaxyGeometry.attributes.color.needsUpdate = true;
     galaxyMaterial.opacity = palette.opacity;
-    brightMaterial.color.set(palette.bright);
-    starMaterial.color.set(palette.star);
+    tone(brightMaterial.color.set(palette.bright));
+    tone(starMaterial.color.set(palette.star));
     [galaxyMaterial, brightMaterial, starMaterial].forEach((material) => {
       material.blending = palette.blending;
     });
