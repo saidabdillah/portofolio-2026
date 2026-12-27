@@ -450,11 +450,20 @@ body::after {
   mask-composite: intersect;
   filter: var(--portrait-filter);
 }
-/* Jas gelap yang memudar ke latar terang tampak seperti asap, jadi di tema terang
-   potret dibiarkan solid dan berdiri di atas garis bawah hero. */
+/* Di latar terang jas gelap tidak bisa menyatu seperti di tema gelap. Pudar oval yang
+   landai meleburkan bahu dan badan tanpa tepi kotak; wajah dan kerah tetap utuh. */
 :root[data-theme="light"] .hero-figure img {
-  -webkit-mask-image: none;
-  mask-image: none;
+  --melt: radial-gradient(ellipse 60% 60% at 50% 40%, #000 46%,
+    rgba(0, 0, 0, 0.984) 53%,
+    rgba(0, 0, 0, 0.896) 60%,
+    rgba(0, 0, 0, 0.725) 66%,
+    rgba(0, 0, 0, 0.500) 73%,
+    rgba(0, 0, 0, 0.275) 80%,
+    rgba(0, 0, 0, 0.104) 86%,
+    rgba(0, 0, 0, 0.016) 93%,
+    transparent 100%);
+  -webkit-mask-image: var(--melt);
+  mask-image: var(--melt);
 }
 
 .hero-copy-col {
@@ -1630,8 +1639,6 @@ html.is-ready .hero-particles { animation: galaxy-in .8s ease .75s both; }
     padding: 22px 0 0;
     gap: 0;
   }
-  /* Garis tempat potret solid berdiri. */
-  :root[data-theme="light"] .hero-side { border-top: 1px solid var(--line-strong); }
   .tagline-card { display: none; }
   .focus { max-width: none; }
   .focus-label { padding-top: 14px; margin-bottom: 0; text-align: left; }
